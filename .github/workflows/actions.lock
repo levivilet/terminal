@@ -8,16 +8,19 @@ workflows:
         - 'actions/checkout@v3'
         - 'actions/deploy-pages@v2'
         - 'actions/setup-node@v3'
+        - 'actions/setup-python@v6'
         - 'actions/upload-pages-artifact@v2'
     '.github/workflows/pr.yml':
         - 'actions/cache@v3'
         - 'actions/checkout@v3'
         - 'actions/setup-node@v3'
+        - 'actions/setup-python@v6'
     '.github/workflows/release.yml':
         - 'actions/cache@v3'
         - 'actions/checkout@v3'
         - 'actions/create-release@v1'
         - 'actions/setup-node@v3'
+        - 'actions/setup-python@v6'
 dependencies:
     'actions/cache@v3':
         ref: 'v3'
@@ -44,6 +47,11 @@ dependencies:
         commit: 'sha1-3235b876344d2a9aa001b8d1453c930bba69e610'
         owner_id: 44036562
         repo_id: 189476904
+    'actions/setup-python@v6':
+        ref: 'v6'
+        commit: 'sha1-ece7cb06caefa5fff74198d8649806c4678c61a1'
+        owner_id: 44036562
+        repo_id: 192625525
     'actions/upload-artifact@v3':
         ref: 'v3'
         commit: 'sha1-ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5'
