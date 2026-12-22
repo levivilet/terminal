@@ -17,10 +17,15 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-22.04, macos-12, windows-2022]
-    runs-on: ${{ matrix.os }}
+    # GitHub retired macos-12; keep the matrix job name.
+    runs-on: ${{ matrix.os == 'macos-12' && 'macos-15' || matrix.os }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v3
+      - uses: actions/setup-python@v6
+        with:
+          # node-gyp 9 needs distutils, which was removed in python 3.12
+          python-version: '3.11'
       - uses: actions/setup-node@v3
         with:
           node-version-file: '.nvmrc'
