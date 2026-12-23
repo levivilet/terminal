@@ -5,6 +5,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   pr:
     strategy:
@@ -12,7 +15,7 @@ jobs:
       matrix:
         os: [ubuntu-22.04, macos-12, windows-2022]
     # GitHub retired macos-12; keep the matrix job name.
-    runs-on: ${{ matrix.os == 'macos-12' && 'macos-15' || matrix.os }}
+    runs-on: ${{ matrix.os == 'macos-12' && 'macos-15-intel' || matrix.os }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v3
